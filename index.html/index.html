@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialBoost - Social Media Promotion</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#090d19;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#101629;border-bottom:1px solid #26304a}
+.logo{font-size:27px;font-weight:bold;color:#9d7aff}
+.logo span{color:#00e5c0}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:65px 15px 45px;background:radial-gradient(circle at top,#31205f,#090d19 65%)}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero h1 span{color:#a987ff}
+.hero p{color:#b9c0d2;line-height:1.7}
+.container{max-width:900px;margin:35px auto;padding:25px}
+.section{background:#141c30;border:1px solid #293651;border-radius:16px;padding:25px;margin-bottom:25px}
+.section h2{font-size:21px;margin-bottom:20px}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.platform{border:1px solid #35405b;padding:20px 10px;border-radius:12px;text-align:center;cursor:pointer;background:#1b2540}
+.platform:hover,.platform.active{border:2px solid #a987ff;background:#33245c}
+.emoji{font-size:32px}
+.platform h3{margin-top:10px}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.service{background:#202b44;padding:21px 18px;border:1px solid #35405b;border-radius:12px;cursor:pointer;font-size:17px;font-weight:bold;min-height:66px}
+.service.active{border:2px solid #00e5c0;background:#123e3c}
+.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.package{background:linear-gradient(145deg,#202d49,#172239);border:1px solid #405071;border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer}
+.package.active{border:2px solid #00e5c0;background:#123e3c}
+.package h3{font-size:34px;color:#00e5c0;margin-bottom:8px}
+.package p{font-size:16px;color:#e0e7f5;font-weight:bold}
+label{display:block;margin:15px 0 8px;color:#dce3f5}
+input,select{width:100%;padding:14px;border-radius:9px;border:1px solid #394764;background:#0d1527;color:white;font-size:15px}
+.payment{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button{border:0;cursor:pointer;border-radius:9px;padding:15px;font-size:16px;font-weight:bold}
+.pay{background:#202b44;border:1px solid #35405b;color:white}
+.pay.active{border:2px solid #00e5c0;background:#123e3c}
+.qr-wrap{display:none;margin-top:20px;text-align:center;padding:18px;background:white;border-radius:12px;color:#222}
+.qr-wrap img{display:block;width:min(100%,280px);height:auto;margin:auto}
+.qr-wrap p{color:#222;font-size:15px;margin-top:12px;font-weight:bold}
+.small{color:#9ba6bd;font-size:13px;line-height:1.6;margin-top:12px}
+.summary{background:#0c1427;padding:20px;border-radius:12px;line-height:2}
+.summary strong{color:#00e5c0}
+.total{font-size:25px;color:#00e5c0;border-top:1px solid #35405b;margin-top:12px;padding-top:12px}
+.main-btn{width:100%;color:#090d19;background:linear-gradient(90deg,#00e5c0,#9d7aff);margin-top:20px}
+#message{margin-top:15px;padding:12px;border-radius:8px;display:none;background:#123e3c;color:#00e5c0;line-height:1.6}
+footer{text-align:center;padding:30px;color:#9ba6bd;background:#101629}
+@media(max-width:600px){
+header{padding:18px}
+nav{display:none}
+.hero h1{font-size:30px}
+.container{padding:14px}
+.section{padding:18px}
+.platforms{gap:8px}
+.platform{padding:14px 5px}
+.platform h3{font-size:13px}
+.packages{grid-template-columns:1fr}
+.package{padding:22px 14px}
+.service{padding:18px 12px;font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Social<span>Boost</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#order">Order Now</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Grow Your <span>Social Media</span></h1>
+<p>Choose your platform, select a promotion package<br>
+and submit your content for a campaign.</p>
+</div>
+
+<div class="container">
+
+<div class="section">
+<h2>01. Select Platform</h2>
+<div class="platforms">
+<div class="platform active" onclick="platform('Instagram',this)">
+<div class="emoji">📸</div><h3>Instagram</h3>
+</div>
+<div class="platform" onclick="platform('Facebook',this)">
+<div class="emoji">📘</div><h3>Facebook</h3>
+</div>
+<div class="platform" onclick="platform('YouTube',this)">
+<div class="emoji">▶️</div><h3>YouTube</h3>
+</div>
+</div>
+</div>
+
+<div class="section" id="services">
+<h2>02. Select Service</h2>
+<div class="services">
+<div class="service active" onclick="service('Views',this)">👁 Views</div>
+<div class="service" onclick="service('Likes',this)">❤️ Likes</div>
+<div class="service" onclick="service('Comments',this)">💬 Comments</div>
+<div class="service" onclick="service('Followers Growth',this)">👥 Followers Growth</div>
+<div class="service" id="youtubeSubscribers" style="display:none" onclick="service('Subscribers',this)">▶️ YouTube Subscribers</div>
+<div class="service" onclick="service('Ad Promotion',this)">🚀 Ad Promotion</div>
+</div>
+</div>
+
+<div class="section">
+<h2>03. Select Your Package</h2>
+<div class="packages" id="packages"></div>
+<p class="small">Select your preferred campaign package.</p>
+</div>
+
+<div class="section" id="order">
+<h2>04. Submit Your Link</h2>
+
+<label>Instagram / Facebook / YouTube Link</label>
+<input type="url" id="link" placeholder="Paste your Reel or Video URL here">
+
+<label>Campaign Goal</label>
+<select id="goal">
+<option>Increase Brand Awareness</option>
+<option>Reach More People</option>
+<option>Website Traffic</option>
+<option>Promote My Video</option>
+</select>
+</div>
+
+<div class="section">
+<h2>05. Payment Method</h2>
+
+<div class="payment">
+<button class="pay active" onclick="payment('UPI',this)">📱 UPI</button>
+<button class="pay" onclick="payment('QR Code',this)">▦ QR Code</button>
+</div>
+
+<div class="qr-wrap" id="qrWrap">
+<h3>Scan & Pay</h3>
+<img id="amountQrImage" alt="UPI Payment QR Code">
+<p id="qrAmountLabel">Pay ₹25</p>
+<p>Scan this QR code using any UPI app.</p>
+</div>
+
+<p class="small">
+Your name and phone number are not displayed on this website.
+Your UPI app may show the recipient name after scanning.
+</p>
+</div>
+
+<div class="section">
+<h2>06. Order Summary</h2>
+
+<div class="summary">
+Platform: <strong id="sPlatform">Instagram</strong><br>
+Service: <strong id="sService">Views</strong><br>
+Package: <strong id="sPackage">1,000 Views</strong><br>
+Payment: <strong id="sPayment">UPI</strong>
+
+<div class="total">
+Total: ₹<span id="total">25</span>
+</div>
+</div>
+
+<button class="main-btn" onclick="placeOrder()">
+CONTINUE TO ORDER →
+</button>
+
+<div id="message"></div>
+</div>
+
+</div>
+
+<footer>
+<h3>SocialBoost</h3>
+<p style="margin-top:10px">Social Media Campaign Management</p>
+<p style="margin-top:10px">© 2026 SocialBoost. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let selectedPlatform="Instagram";
+let selectedService="Views";
+let selectedPayment="UPI";
+let selectedPackage=0;
+
+/* PACKAGE PRICES */
+
+const prices={
+
+Views:[
+{qty:"1,000 Views",price:25},
+{qty:"5,000 Views",price:50},
+{qty:"10,000 Views",price:100},
+{qty:"25,000 Views",price:200},
+{qty:"50,000 Views",price:350},
+{qty:"100,000 Views",price:600}
+],
+
+Likes:[
+{qty:"100 Likes",price:20},
+{qty:"500 Likes",price:50},
+{qty:"1,000 Likes",price:100},
+{qty:"2,500 Likes",price:200},
+{qty:"5,000 Likes",price:350},
+{qty:"10,000 Likes",price:600}
+],
+
+Comments:[
+{qty:"10 Comments",price:20},
+{qty:"25 Comments",price:50},
+{qty:"50 Comments",price:100},
+{qty:"100 Comments",price:200},
+{qty:"250 Comments",price:350},
+{qty:"500 Comments",price:600}
+],
+
+Subscribers:[
+{qty:"Starter Channel Promotion",price:100},
+{qty:"Local Audience Promotion",price:250},
+{qty:"Growing Channel Promotion",price:500},
+{qty:"Expanded Reach Promotion",price:1000},
+{qty:"Premium Channel Promotion",price:2000},
+{qty:"Business Channel Promotion",price:5000}
+],
+
+"Followers Growth":[
+{qty:"Starter Reach Campaign",price:100},
+{qty:"Local Audience Campaign",price:250},
+{qty:"Growing Audience Campaign",price:500},
+{qty:"Expanded Reach Campaign",price:1000},
+{qty:"Premium Reach Campaign",price:2000},
+{qty:"Business Growth Campaign",price:5000}
+],
+
+"Ad Promotion":[
+{qty:"Basic Campaign",price:100},
+{qty:"Starter Campaign",price:250},
+{qty:"Growth Campaign",price:500},
+{qty:"Standard Campaign",price:1000},
+{qty:"Premium Campaign",price:2000},
+{qty:"Business Campaign",price:5000}
+]
+
+};
+
+/* UPI QR SETTINGS */
+
+const UPI_ID="9580534536@axl";
+
+function refreshAmountQR(amount){
+
+let payload=
+"upi://pay?pa="+encodeURIComponent(UPI_ID)+
+"&am="+Number(amount)+
+"&cu=INR";
+
+let qrImage=
+"https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+
+encodeURIComponent(payload);
+
+document.getElementById("amountQrImage").src=qrImage;
+document.getElementById("qrAmountLabel").innerText="Pay ₹"+amount;
+
+}
+
+/* PLATFORM SELECTION */
+
+function platform(name,el){
+
+selectedPlatform=name;
+
+document.querySelectorAll(".platform").forEach(x=>{
+x.classList.remove("active");
+});
+
+el.classList.add("active");
+
+let subscriberOption=document.getElementById("youtubeSubscribers");
+
+subscriberOption.style.display=
+name==="YouTube"?"block":"none";
+
+if(name!=="YouTube" && selectedService==="Subscribers"){
+
+selectedService="Views";
+selectedPackage=0;
+
+document.querySelectorAll(".service").forEach(x=>{
+x.classList.remove("active");
+});
+
+document.querySelector('.service[onclick="service(\'Views\',this)]').classList.add("active");
+}
+
+update();
+
+}
+
+/* SERVICE SELECTION */
+
+function service(name,el){
+
+selectedService=name;
+
+document.querySelectorAll(".service").forEach(x=>{
+x.classList.remove("active");
+});
+
+el.classList.add("active");
+
+selectedPackage=0;
+update();
+
+}
+
+/* PAYMENT SELECTION */
+
+function payment(name,el){
+
+selectedPayment=name;
+
+document.querySelectorAll(".pay").forEach(x=>{
+x.classList.remove("active");
+});
+
+el.classList.add("active");
+
+document.getElementById("qrWrap").style.display=
+name==="QR Code"?"block":"none";
+
+update();
+
+}
+
+/* UPDATE PACKAGES AND TOTAL */
+
+function update(){
+
+let list=prices[selectedService];
+
+document.getElementById("packages").innerHTML=
+list.map((p,i)=>`
+<div class="package ${i===selectedPackage?'active':''}"
+onclick="choosePackage(${i})">
+<h3>₹${p.price}</h3>
+<p>${p.qty}</p>
+</div>
+`).join("");
+
+let p=list[selectedPackage];
+
+document.getElementById("sPlatform").innerText=selectedPlatform;
+document.getElementById("sService").innerText=selectedService;
+document.getElementById("sPackage").innerText=p.qty;
+document.getElementById("sPayment").innerText=selectedPayment;
+document.getElementById("total").innerText=p.price;
+
+/* UPDATE QR AMOUNT AUTOMATICALLY */
+
+refreshAmountQR(p.price);
+
+}
+
+/* PACKAGE SELECTION */
+
+function choosePackage(i){
+selectedPackage=i;
+update();
+}
+
+/* PLACE ORDER */
+
+function placeOrder(){
+
+let link=document.getElementById("link").value.trim();
+let msg=document.getElementById("message");
+
+if(!link){
+alert("Please enter your Reel or Video link!");
+return;
+}
+
+try{
+let url=new URL(link);
+if(!["http:","https:"].includes(url.protocol))throw new Error();
+}
+catch(e){
+alert("Please enter a valid link!");
+return;
+}
+
+let p=prices[selectedService][selectedPackage];
+
+let order={
+platform:selectedPlatform,
+service:selectedService,
+package:p.qty,
+price:p.price,
+link:link,
+goal:document.getElementById("goal").value,
+payment:selectedPayment
+};
+
+msg.style.display="block";
+
+msg.innerHTML=`
+<div style="text-align:center;padding:10px 4px">
+<div style="font-size:38px;margin-bottom:8px">⚠️</div>
+
+<h3 style="color:#ffcc66;margin-bottom:12px">
+Payment Pending!
+</h3>
+
+<p style="color:#fff;line-height:1.7">
+Your payment has not been received yet.<br>
+Please complete the payment first by scanning the QR code.
+Your order will be confirmed only after payment verification.
+</p>
+
+<div style="background:#0c1427;border:1px solid #394764;border-radius:10px;padding:13px;margin-top:15px;text-align:left;color:#dce3f5;line-height:1.9">
+
+<strong style="color:#00e5c0">Order Summary</strong><br>
+Platform: ${order.platform}<br>
+Service: ${order.service}<br>
+Package: ${order.package}<br>
+Amount Due: ₹${order.price}<br>
+Payment Method: ${order.payment}
+
+</div>
+
+<p class="small">
+Payment is not automatically verified here.
+Your order is NOT marked as paid or confirmed.
+</p>
+</div>
+`;
+
+console.log("Payment pending campaign request:",order);
+
+msg.scrollIntoView({behavior:"smooth"});
+
+}
+
+/* INITIAL LOAD */
+
+update();
+
+</script>
+</body>
+</html>
